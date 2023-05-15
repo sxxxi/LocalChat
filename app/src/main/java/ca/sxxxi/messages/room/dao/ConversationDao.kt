@@ -28,9 +28,40 @@ abstract class ConversationDao {
 	@Query("SELECT * FROM UserInfo WHERE userId = :userId")
 	abstract fun getUserById(userId: Long): UserInfo?
 
-//	@Transaction
-//	@Insert(onConflict = OnConflictStrategy.IGNORE)
-//	abstract fun insertUserConversations(userConversations: UserWithConversations)
+	@Insert
+	abstract fun newUserInfo(userInfo: UserInfo): Long
+
+	@Insert(onConflict = OnConflictStrategy.ABORT)
+	abstract fun newUserInfo(userInfo: List<UserInfo>): List<Long>
+
+	@Query("SELECT EXISTS(SELECT * FROM UserInfo WHERE userId = :userId)")
+	abstract fun userExists(userId: Long): Boolean
+
+	@Insert
+	abstract fun newConversation(conversation: Conversation): Long
+
+	@Insert
+	abstract fun updateUserConversation(c: List<ConversationParticipantCrossRef>)
+
+	@Insert
+	abstract fun updateUserConversation(c: ConversationParticipantCrossRef): Long
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	@Insert
 	@Transaction
@@ -115,24 +146,5 @@ abstract class ConversationDao {
 			return Result.failure(e)
 		}
 	}
-
-	@Insert
-	abstract fun newUserInfo(userInfo: UserInfo): Long
-
-	@Insert(onConflict = OnConflictStrategy.ABORT)
-	abstract fun newUserInfo(userInfo: List<UserInfo>): List<Long>
-
-	@Query("SELECT EXISTS(SELECT * FROM UserInfo WHERE userId = :userId)")
-	abstract fun userExists(userId: Long): Boolean
-
-
-	@Insert
-	abstract fun newConversation(conversation: Conversation): Long
-
-	@Insert
-	abstract fun updateUserConversation(c: List<ConversationParticipantCrossRef>)
-
-	@Insert
-	abstract fun updateUserConversation(c: ConversationParticipantCrossRef): Long
 
 }

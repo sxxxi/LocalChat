@@ -71,16 +71,11 @@ class ConversationListViewModel @Inject constructor(
 					// Do something on the ui
 					Log.d("FOO", it.toString())
 				}
-//				// Named Group
-//				dao.newGroupChat(groupName = "The Boys", participants = users.toSet())
-//				// Unnamed group
-//				dao.newGroupChat(participants = users.toSet())
-
-
-//				dao.newConversation(users.subList(0, 1))
-//				dao.newConversation(users.subList(0, 2))
-//				dao.newConversation(users.subList(0, 5))
-
+				// Named Group
+				dao.newGroupChat(groupName = "The Boys", participants = users.toSet())
+				// Unnamed group
+				dao.newGroupChat(participants = users.toSet())
+				
 				dao.getUserConversationsByUid(loggedUserId).collectLatest {
 					// Format displayed title
 

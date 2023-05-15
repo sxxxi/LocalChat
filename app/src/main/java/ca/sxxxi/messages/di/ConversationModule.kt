@@ -1,6 +1,7 @@
 package ca.sxxxi.messages.di
 
 import android.content.Context
+import ca.sxxxi.messages.repositories.ConversationRepository
 import ca.sxxxi.messages.room.dao.ConversationDao
 import ca.sxxxi.messages.room.db.ConversationDb
 import dagger.Module
@@ -20,5 +21,13 @@ class ConversationModule {
 		@ApplicationContext appContext: Context
 	): ConversationDao {
 		return ConversationDb.dao(appContext)
+	}
+
+	@Provides
+	@Singleton
+	fun conversationRepository(
+		conversationDao: ConversationDao
+	): ConversationRepository {
+		return ConversationRepository(conversationDao)
 	}
 }
