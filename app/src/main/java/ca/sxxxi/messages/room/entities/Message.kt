@@ -17,5 +17,5 @@ data class Message(
 	val author: Long,
 	val conversationId: Long,
 	val dateTimeSent: String = LocalDateTime.now().toString(),
-	val content: String,
+	val content: String = "",
 ): Serializable

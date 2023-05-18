@@ -37,12 +37,15 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun ConversationListScreen(
 	modifier: Modifier = Modifier,
-	conversationListViewModel: ConversationListViewModel = hiltViewModel()
+	conversationListViewModel: ConversationListViewModel = hiltViewModel(),
+	onNavigateToConversation: (conversationId: Long) -> Unit
 ) {
 	conversationListViewModel.userConversations?.let {
 		ConversationListAdapter(
 			modifier = modifier.fillMaxSize(),
-			userConversations = it) { /* TODO */}
+			userConversations = it,
+			onItemClick = onNavigateToConversation
+		)
 	} ?: {
 		// TODO: Display error message
 	}
@@ -52,7 +55,7 @@ fun ConversationListScreen(
 fun ConversationListAdapter(
 	modifier: Modifier = Modifier,
 	userConversations: UserWithConversations,
-	onItemClick: () -> Unit
+	onItemClick: (Long) -> Unit
 ) {
 	LazyColumn {
 		items(userConversations.conversations) {
@@ -71,12 +74,12 @@ fun ConversationListItem(
 	modifier: Modifier = Modifier,
 	activeUser: UserInfo,
 	conversation: ConversationWithParticipants,
-	onClick: () -> Unit
+	onClick: (Long) -> Unit
 ) {
 	Surface(
 		modifier = modifier
 			.clickable {
-				onClick()
+				onClick(conversation.conversation.conversationId!!) // TODO: Revise db entry id generation method.
 			},
 		shape = RoundedCornerShape(5.dp),
 		shadowElevation = 4.dp

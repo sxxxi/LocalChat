@@ -10,6 +10,7 @@ import ca.sxxxi.messages.constants.ConversationType
 import ca.sxxxi.messages.exceptions.DirectMessageExceptions
 import ca.sxxxi.messages.room.entities.Conversation
 import ca.sxxxi.messages.room.entities.ConversationParticipantCrossRef
+import ca.sxxxi.messages.room.entities.Message
 import ca.sxxxi.messages.room.entities.UserInfo
 import ca.sxxxi.messages.room.relations.ConversationWithParticipants
 import ca.sxxxi.messages.room.relations.UserWithConversations
@@ -27,10 +28,6 @@ abstract class ConversationDao {
 
 	@Query("SELECT * FROM UserInfo WHERE userId = :userId")
 	abstract fun getUserById(userId: Long): UserInfo?
-
-//	@Transaction
-//	@Insert(onConflict = OnConflictStrategy.IGNORE)
-//	abstract fun insertUserConversations(userConversations: UserWithConversations)
 
 	@Insert
 	@Transaction
@@ -135,4 +132,6 @@ abstract class ConversationDao {
 	@Insert
 	abstract fun updateUserConversation(c: ConversationParticipantCrossRef): Long
 
+	@Insert
+	abstract fun insertMessage(message: Message)
 }

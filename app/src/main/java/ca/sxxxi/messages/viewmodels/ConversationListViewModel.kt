@@ -9,6 +9,8 @@ import androidx.lifecycle.viewModelScope
 import ca.sxxxi.messages.room.dao.ConversationDao
 import ca.sxxxi.messages.room.entities.UserInfo
 import ca.sxxxi.messages.room.relations.UserWithConversations
+import ca.sxxxi.messages.tools.Session
+import ca.sxxxi.messages.tools.SessionCache
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -20,7 +22,8 @@ import kotlin.reflect.typeOf
 
 @HiltViewModel
 class ConversationListViewModel @Inject constructor(
-	private val dao: ConversationDao
+	private val dao: ConversationDao,
+	private val sessionCache: SessionCache
 ): ViewModel() {
 	var userConversations: UserWithConversations? by mutableStateOf(null)
 		private set
@@ -58,16 +61,22 @@ class ConversationListViewModel @Inject constructor(
 					lastName = "Akakabe"
 				)
 			)
-			val activeUser = users[0]
+			sessionCache.clearSession()
+
+			if (sessionCache.getSession() == null) {
+				sessionCache.saveSession(session = Session(
+					activeUser = users[3]
+				))
+			}
+
+			val activeUser = sessionCache.getSession()?.activeUser
 
 			withContext(Dispatchers.IO) {
-				val loggedUserId =
-					if (dao.userExists(activeUser.userId!!))
-						activeUser.userId
-					else
-						dao.newUserInfo(activeUser)
+				Log.d("FOO", activeUser.toString())
+				val loggedUserId = activeUser?.userId ?: 1
+
 //				// DM with friend
-				dao.newDirectMessage(activeUser, users.last()).onFailure {
+				dao.newDirectMessage(activeUser!!, users.last()).onFailure {
 					// Do something on the ui
 					Log.d("FOO", it.toString())
 				}

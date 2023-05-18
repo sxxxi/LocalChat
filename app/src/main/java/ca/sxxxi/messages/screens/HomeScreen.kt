@@ -14,8 +14,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import ca.sxxxi.messages.constants.Screen
-import ca.sxxxi.messages.navigation.ConversationListRoute
 import ca.sxxxi.messages.navigation.conversationListScreen
+import ca.sxxxi.messages.navigation.conversationScreen
+import ca.sxxxi.messages.navigation.navigateToConversation
 
 sealed interface HomeDestination {
 
@@ -31,9 +32,13 @@ fun HomeScreen(
         NavHost(
             modifier = modifier.padding(paddingValues = paddingValues),
             navController = navController,
-            startDestination = ConversationListRoute
+            startDestination = Screen.ConversationList.route
         ) {
-            conversationListScreen()
+            conversationListScreen(
+                onNavigateToConversation = navController::navigateToConversation
+            )
+
+            conversationScreen()
         }
 
     }
